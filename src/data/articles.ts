@@ -33,4 +33,10 @@ export const articles: ArticleMeta[] = [
     excerpt: "学校のテキストで読み方を確かめ、スラッシュリーディングで意味のまとまりを前から捉える練習を紹介します。",
     publishDate: "2026-10-04",
   },
+  {
+    slug: "junior-high-test-prep-high-school-exam",
+    title: "中学生の定期テスト対策と高校受験の進め方｜福岡市の家庭教師",
+    excerpt: "定期テスト2週間前からの計画、提出物・ワークの周回と解き直し、内申点を意識した高校受験対策の進め方を紹介します。",
+    publishDate: "2026-12-03",
+  },
 ];
