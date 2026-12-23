@@ -12,7 +12,7 @@ export interface AvailabilityStatus {
 
 export const availability = {
   /** 画面に表示する更新日ラベル（自由記述） */
-  updatedOnLabel: "2026年11月18日時点",
+  updatedOnLabel: "2026年12月23日時点",
 
   /** 見出し直下に大きく表示する状態（1項目＝1行。「ラベル：値」の形で表示） */
   statuses: [

@@ -22,9 +22,16 @@ interface Props {
   eyebrow?: string;
   /** 公開日（YYYY-MM-DD）。構造化データ（Article）に使用 */
   publishDate: string;
+  /** 更新日（YYYY-MM-DD）。省略時は公開日を使用 */
+  updatedDate?: string;
 }
 
-const { seoTitle, description, h1, breadcrumbLabel, eyebrow = "コラム", publishDate } = Astro.props;
+const { seoTitle, description, h1, breadcrumbLabel, eyebrow = "コラム", publishDate, updatedDate } = Astro.props;
+
+const formatDate = (date: string) => {
+  const [year, month, day] = date.split("-");
+  return `${year}年${Number(month)}月${Number(day)}日`;
+};
 
 const canonicalURL = new URL(Astro.url.pathname, site.url).toString();
 
@@ -34,7 +41,7 @@ const articleJsonLd = {
   headline: h1,
   description,
   datePublished: publishDate,
-  dateModified: publishDate,
+  dateModified: updatedDate ?? publishDate,
   mainEntityOfPage: canonicalURL,
   author: {
     "@type": "Person",
@@ -59,6 +66,12 @@ const articleJsonLd = {
         <header class="article-header">
           <span class="article-header__eyebrow">{eyebrow}</span>
           <h1>{h1}</h1>
+          <div class="article-header__dates">
+            <span>公開日：<time datetime={publishDate}>{formatDate(publishDate)}</time></span>
+            {updatedDate && updatedDate !== publishDate && (
+              <span>更新日：<time datetime={updatedDate}>{formatDate(updatedDate)}</time></span>
+            )}
+          </div>
         </header>
 
         <div class="article-body">
@@ -137,6 +150,15 @@ const articleJsonLd = {
     font-weight: 700;
     line-height: 1.5;
     letter-spacing: 0.01em;
+  }
+
+  .article-header__dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
   }
 
   /* -------------------------------------------------------------

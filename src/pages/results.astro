@@ -19,7 +19,7 @@ const description =
 const groupedAchievements = achievementCategoryOrder
   .map((category) => ({
     category,
-    schools: achievements.filter((achievement) => achievement.category === category),
+    schools: achievements.filter((achievement) => achievement.category === category && !achievement.sample),
   }))
   .filter((group) => group.schools.length > 0);
 ---
@@ -31,7 +31,7 @@ const groupedAchievements = achievementCategoryOrder
       <div class="container">
         <p class="breadcrumb"><a href="/">トップページ</a><span aria-hidden="true">›</span>合格実績</p>
 
-        <SectionHeading title="合格実績" id="results-heading" />
+        <SectionHeading title="合格実績" id="results-heading" as="h1" />
 
         <p class="results-note">
           ※ 福岡移住前に、個別指導塾・家庭教師として合格まで担当した生徒の合格校のみを許可を得て記載しています。
