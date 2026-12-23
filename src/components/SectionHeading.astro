@@ -4,13 +4,14 @@ interface Props {
   title: string;
   description?: string;
   id?: string;
+  as?: "h1" | "h2";
 }
 
-const { eyebrow, title, description, id } = Astro.props;
+const { eyebrow, title, description, id, as: HeadingTag = "h2" }: Props = Astro.props;
 ---
 
 <div class="section-heading">
   {eyebrow && <span class="section-heading__eyebrow">{eyebrow}</span>}
-  <h2 id={id}>{title}</h2>
+  <HeadingTag id={id}>{title}</HeadingTag>
   {description && <p>{description}</p>}
 </div>
